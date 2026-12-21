@@ -1,0 +1,52 @@
+node_modules/
+.next/
+out/
+dist/
+build/
+.cache/
+.env*
+next-env.d.ts
+*.tsbuildinfo
+*-debug.log*
+logs/
+*.log
+.claude-replay.*
+.figma/runtime/
+.tmp-*
+/.figma/design-context/
+
+# Platform-managed agentplat state, not project source. In the
+# client-initiated single-repo workspace layout (make's `Path: "."` spec) the
+# repo root IS the workspace root, so these land inside this repo rather than
+# beside it.
+/.plugins/
+/.opencode-skills/
+
+*.db
+*.db-*
+/media/
+
+# Local records, recordings, test output and export metadata
+*.sqlite*
+*.db.*
+*.pem
+*.key
+*.traineddata*
+/.figma/
+/.private/
+/test-results/
+/playwright-report/
+*.wav
+*.pdf
+*.csv
+*.bak
+*.sql
+
+!.env.example
+/backups/
+/release-artifacts/
+*.webm
+*.mp3
+*.ogg
+*.pfx
+*.sqlite3
