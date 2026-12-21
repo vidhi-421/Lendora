@@ -18,11 +18,15 @@ publish generated builds as source or include any local environment files.
 
 ## Hosting
 
-- Use a single persistent Node process on a private host behind HTTPS. Copy
-  .next/static into .next/standalone/.next/static and public if present. Start
-  node .next/standalone/server.js from the project root. Verify worker and model
-  paths from the deployed working directory. Ship the complete production
-  node_modules tree with the OCR worker if file tracing omits WASM or traineddata.
+- Use one persistent Node process behind HTTPS. Build in a clean release directory
+  on the host architecture using the locked installation. With pnpm 12 the tested
+  install uses pnpm install --frozen-lockfile --ignore-scripts. Run npm run build,
+  then node stage-runtime.mjs once. This prints the entry point for this build.
+  Keep the entire release directory including its root node_modules in place.
+  Launch the printed server.js with Node as an unprivileged service, with HOSTNAME
+  set to 127.0.0.1, PORT set to 3000 and private configuration injected at runtime.
+  The generated .next/standalone/node_modules alone omits worker dependencies.
+  Stage each new version separately and keep the previous version for rollback.
   Test a synthetic scanned PDF after packaging. Limit container memory and isolate
   PDF processing from private volumes and outbound network access.
 - Supply PAYLOAD_SECRET as a stable high-entropy server secret of at least 32
