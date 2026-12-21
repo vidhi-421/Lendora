@@ -1,0 +1,65 @@
+{
+  "dependencies": {
+    "@payloadcms/db-sqlite": "4.0.0-beta.3",
+    "@payloadcms/figma": "1.0.0-beta.1",
+    "@payloadcms/next": "4.0.0-beta.3",
+    "@payloadcms/plugin-cloud-storage": "4.0.0-beta.3",
+    "@payloadcms/plugin-mcp": "4.0.0-beta.3",
+    "@payloadcms/richtext-lexical": "4.0.0-beta.3",
+    "@payloadcms/translations": "4.0.0-beta.3",
+    "@payloadcms/ui": "4.0.0-beta.3",
+    "@tesseract.js-data/eng": "1.0.0",
+    "graphql": "^16.8.1",
+    "html-react-parser": "^5.2.10",
+    "libsql": "0.4.7",
+    "lucide-react": "^1.62.0",
+    "monaco-editor": "0.55.1",
+    "next": "16.4.6",
+    "payload": "4.0.0-beta.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "^0.0.1",
+    "sharp": "^0.35.4",
+    "tesseract.js": "7.0.0",
+    "unpdf": "^3.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.0.0",
+    "@types/node": "24.12.3",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "oxfmt": "^0.73.0",
+    "playwright-core": "1.66.1",
+    "postcss": "^8.5.0",
+    "tailwindcss": "^4.0.0",
+    "typescript": "6.0.3"
+  },
+  "engines": {
+    "node": ">=24.22.1",
+    "pnpm": "^9 || ^10 || ^11 || ^12"
+  },
+  "name": "figma-make-app",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "sharp",
+      "esbuild",
+      "unrs-resolver"
+    ]
+  },
+  "private": true,
+  "scripts": {
+    "dev": "next dev --webpack --hostname 127.0.0.1",
+    "build": "next build --webpack",
+    "start": "next start",
+    "format": "oxfmt",
+    "generate:importmap": "NODE_OPTIONS=--no-deprecation payload generate:importmap",
+    "generate:types": "NODE_OPTIONS=--no-deprecation payload generate:types",
+    "payload": "NODE_OPTIONS=--no-deprecation payload",
+    "test:autopilot": "node --test tests/autopilot.test.ts tests/regression.test.ts",
+    "test:api": "node --test tests/api.test.ts",
+    "test:offline": "node --test tests/autopilot.test.ts tests/regression.test.ts tests/limits.test.ts tests/finance.test.mjs tests/voice.test.ts tests/automation.test.ts tests/report.test.ts"
+  },
+  "type": "module",
+  "version": "0.0.0"
+}
+

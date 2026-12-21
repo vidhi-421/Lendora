@@ -1,0 +1,46 @@
+@import url('https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Poppins:wght@400;500;600&display=swap');
+@import 'tailwindcss';
+@source '../../lendora';
+@theme {
+  --font-display: 'Abril Fatface', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+  --color-cloud: #F3F8FD; --color-ice: #D6EBF3; --color-mist: #B9DBE1;
+  --color-teal: #447F98; --color-steel: #355982; --color-ink: #223A5E;
+  --color-slate: #617486; --color-line: #DCE8EF;
+  --color-ok: #2F8F6B; --color-warn: #C98A2A; --color-bad: #C0504D;
+}
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-sans); color: var(--color-ink); background: #F3F8FD; -webkit-font-smoothing: antialiased; }
+  :focus-visible { outline: 2px solid #447F98; outline-offset: 2px; border-radius: 8px; }
+  input[type=range] { accent-color: #355982; }
+}
+.canvas { background: linear-gradient(135deg,#F3F8FD 0%,#D6EBF3 55%,#B9DBE1 100%); }
+.app-bg { background:
+  radial-gradient(60rem 30rem at 85% -10%, rgba(185,219,225,.85), transparent 60%),
+  radial-gradient(40rem 30rem at -10% 30%, rgba(214,235,243,.9), transparent 60%),
+  linear-gradient(180deg,#F3F8FD, #EAF3F8); background-attachment: fixed; }
+.grad-primary { background: linear-gradient(120deg,#355982 0%,#447F98 100%); }
+.grad-panel { background: linear-gradient(135deg,#FFFFFF 0%,#F3F8FD 60%,#E5F1F5 100%); }
+.glass { background: rgba(255,255,255,.62); border: 1px solid; border-color: rgba(220,232,239,.9); box-shadow: 0 1px 0 rgba(255,255,255,.8) inset; }
+.glass-strong { background: rgba(255,255,255,.7); border: 1px solid rgba(255,255,255,.9); box-shadow: 0 12px 32px -18px rgba(34,58,94,.35); }
+.glass-tint { background: rgba(214,235,243,.45); border: 1px solid rgba(255,255,255,.75); }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass, .glass-tint { backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); }
+  .glass-strong { backdrop-filter: blur(24px) saturate(150%); -webkit-backdrop-filter: blur(24px) saturate(150%); }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass { background: rgba(250,253,255,.92); } .glass-strong { background: rgba(255,255,255,.96); } .glass-tint { background: rgba(232,243,248,.95); }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+@media print {
+  .no-print { display: none !important; }
+  body, .app-bg { background: #fff !important; }
+  .glass, .glass-strong, .glass-tint { background: #fff !important; box-shadow: none !important; backdrop-filter: none !important; border-color: #DCE8EF !important; }
+  main { padding: 0 !important; }
+}
+
+.figma-custom-code-fragment { display: contents; }
+html[data-bp-hidden] #fab-root, html[data-bp-hidden] #webchat-root { display: none !important; }
+.figma-bypass-link { position: fixed; top: 8px; left: 8px; z-index: 2147483647; transform: translateY(-150%); border-radius: 4px; background: #223A5E; color: #fff; padding: 8px 12px; font: 600 14px/1.2 system-ui, sans-serif; text-decoration: none; }
+.figma-bypass-link:focus { transform: translateY(0); }

@@ -1,0 +1,7 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Exact guest session storage identifier"
+regexTarget = "match"
+regexes = ['''GUEST_KEY = 'lendora-guest-v2'''']
